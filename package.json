@@ -1,0 +1,56 @@
+{
+  "name": "scrapy-gui",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Desktop GUI for Scrapy (Electron + React + FastAPI)",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev:backend": "powershell -NoProfile -Command \"Set-Location -LiteralPath '%CD%\\backend'; py -m uvicorn main:app --host 127.0.0.1 --port 8765\"",
+    "dev:frontend": "powershell -NoProfile -Command \"Set-Location -LiteralPath '%CD%\\frontend'; npm run dev\"",
+    "dev:electron": "powershell -NoProfile -Command \"$env:SCRAPY_GUI_DEV='1'; npx --yes electron electron/main.cjs\"",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:win": "npm run build:frontend && electron-builder --win",
+    "start:desktop": "npm run build:frontend && electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.scrapygui.desktop",
+    "productName": "Scrapy GUI",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "electron/**/*",
+      "frontend/dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "backend",
+        "to": "backend",
+        "filter": [
+          "**/*",
+          "!**/__pycache__/**",
+          "!**/.venv/**"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

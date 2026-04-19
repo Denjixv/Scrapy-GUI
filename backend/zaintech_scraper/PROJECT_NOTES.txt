@@ -1,0 +1,35 @@
+Universal Web Scraper — project notes (Me/super web scrapper)
+=============================================================
+
+Purpose
+-------
+- Harvest structured page data from any website, regardless of stack (static HTML,
+  SPA, internal portals). Output is organized for export (JSON, etc.) and for
+  downstream use: training or querying an AI model on “where is X on this site?”
+  instead of manual searching.
+- Full-harvest mode collects text, tables, images, links, forms, meta, scripts,
+  social, videos/embeds, file download links, hidden inputs, password-field
+  metadata (names/ids only — not values), JSON-LD, and samples of data-* attributes.
+
+Distribution modes (see distribution_target.txt)
+------------------------------------------------
+- general: full UI — any Playwright browser, extraction toggles, optional crawl,
+  MFA wording for any provider; optional “Extra wait after MFA”.
+- zaintech: minimal UI — Edge + Duo via Edge user profile only; crawl/options/
+  browser choice hidden; extraction options forced on for a consistent AI-oriented
+  dataset.
+
+Roadmap / next targets
+----------------------
+- Deep scan: enable «Site crawl» (on by default). Max pages up to 200k; depth 0 = unlimited
+  depth (still bounded by Max pages). Export JSON contains crawl_map.nodes[].analysis per URL
+  plus merged aggregate fields for training.
+- ZainTech internal properties: prioritize clean, consistent JSON for AI pipelines.
+- Next site focus after current work: ServiceNow — collect and normalize all
+  useful information from instances (forms, lists, knowledge — as allowed by policy).
+- Cross-cutting priority: information architecture — stable keys, clear sections
+  in exports, and predictable field names for model training and Q&A.
+
+Security
+--------
+- Do not commit real vault keys, passwords, or customer exports into the repo.

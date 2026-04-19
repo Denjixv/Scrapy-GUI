@@ -1,0 +1,5 @@
+{
+  "disable_zaintech": false,
+  "app_port": 8899,
+  "app_name": "Scrapy GUI"
+}

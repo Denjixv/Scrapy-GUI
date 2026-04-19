@@ -1,0 +1,28 @@
+# Local heavy folders
+node_modules/
+.venv/
+backend/models/
+backend/__pycache__/
+__pycache__/
+*.py[cod]
+
+# App data and logs
+data/
+projects/
+*.log
+startup_debug.log
+backend/system_debug.log
+
+# Build artifacts
+dist/
+frontend/dist/
+frontend/node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Cursor/IDE
+.cursor/
+.vscode/
+.idea/
